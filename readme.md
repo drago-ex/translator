@@ -19,9 +19,6 @@ Lightweight translator for Nette Framework using NEON files. Translation directo
 composer require drago-ex/translator
 ```
 
-[Project Tools](https://github.com/drago-ex/project-tools) copies the Latte widget `@lang-switch` into
-`app/Presentation/Accessory/Widget`, where you adapt it.
-
 ## Extension Registration
 
 Register the DI extension in your NEON configuration:
@@ -145,8 +142,8 @@ $translator->translate('You have %d items in your cart.', 3);
 The same works with the translator registered in Latte:
 
 ```latte
-{_'Hello, %s!', $name}
-{_'You have %d items in your cart.', $itemCount}
+{='Hello, %s!'|translate: $name}
+{='You have %d items in your cart.'|translate: $itemCount}
 ```
 
 Use a matching placeholder for each argument, in the same order. Common placeholders include `%s` for text, `%d` for an integer, and `%.2f` for a decimal number with two digits after the decimal point.
@@ -196,7 +193,7 @@ $this->getTranslator();
 The translator is automatically registered in templates.
 
 ```latte
-{_"Hello, world!"}
+{='Hello, world!'|translate}
 {$label|translate}
 ```
 
@@ -226,58 +223,4 @@ You can switch languages by passing the `lang` parameter:
 ```latte
 <a n:href="this, lang => cs">Czech</a>
 <a n:href="this, lang => en">English</a>
-```
-
-## Language Switch Widget
-
-Import the widget `@lang-switch.latte` in your layout:
-
-```latte
-{import 'path/to/@lang-switch.latte'}
-```
-
-Render language links:
-
-```latte
-{include lang-switch, lang: 'cs', name: 'Czech'}
-<span class="small ps-1 pe-1 text-secondary">|</span>
-{include lang-switch, lang: 'en', name: 'English'}
-```
-
-The current language link automatically receives the `current` class.
-
-Available options:
-- `lang` - target language code.
-- `name` - visible translated label.
-- `class` - optional class added to the link.
-- `tag` - optional wrapper tag: `li`, `div`, or `span`.
-- `tagClass` - optional class added to the wrapper tag.
-
-Use `class` when the link needs a custom class:
-
-```latte
-{include lang-switch, lang: 'cs', name: 'Czech', class: 'nav-link'}
-```
-
-Use `tag` when the link must be wrapped, for example in a dropdown menu:
-
-```latte
-{include lang-switch, lang: 'cs', name: 'Czech', tag: 'li'}
-{include lang-switch, lang: 'en', name: 'English', tag: 'li'}
-```
-
-In a dropdown of Bootstrap, `lang-switch-item` prints an item with the name, the code of the language and a check
-at the current one (the check is an icon of Bootstrap Icons):
-
-```latte
-<ul class="dropdown-menu">
-	{include lang-switch-item, lang: 'cs', name: 'Czech', current: $lang}
-	{include lang-switch-item, lang: 'en', name: 'English', current: $lang}
-</ul>
-```
-
-Use `tagClass` when the wrapper needs styling:
-
-```latte
-{include lang-switch, lang: 'cs', name: 'Czech', tag: 'li', tagClass: 'item-wrapper'}
 ```

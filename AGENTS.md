@@ -13,6 +13,7 @@ Use this file as package-specific guidance when working in this repository. Keep
 ## Repository Layout
 - `src/`: package source code.
 - `tests/`: automated tests.
+- The package is PHP only: the language switch of the administration is the widget `Accessory/Widget/@nav-lang.latte` of drago-ex/drago-ui.
 - `.github/`: CI workflows; keep their PHP versions and commands consistent with Composer and the package scripts.
 - `composer.json`: package metadata, dependency constraints, autoloading, and available Composer scripts.
 

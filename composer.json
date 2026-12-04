@@ -33,15 +33,6 @@
 			"Drago\\": "src"
 		}
 	},
-	"extra": {
-		"drago-tools": {
-			"install": {
-				"copy": {
-					"src/assets/latte": "app/Presentation/Accessory/Widget"
-				}
-			}
-		}
-	},
 	"scripts": {
 		"phpstan": "phpstan analyse",
 		"tester": "tester tests -s -C"
